@@ -20,7 +20,7 @@ jobs:
     # commit 4be957f, both reporting {"name": "build"}. Whoever later wires
     # up "require the windows check" needs these to read apart at a glance.
     name: macOS build & test
-    runs-on: macos-14
+    runs-on: macos-15  # macos-14 image retired by GitHub (runs failed with "configuration macos-14-arm64-us-default is not supported")
     # contents:read (the org default) 404s on a DRAFT release -- the releases
     # API only shows drafts to callers with push access, and a read-scoped
     # GITHUB_TOKEN doesn't qualify. write is still read-only in effect for
