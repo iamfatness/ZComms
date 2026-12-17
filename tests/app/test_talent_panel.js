@@ -4,7 +4,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const html = fs.readFileSync(path.join(__dirname, '../../src/app/ui_html.h'), 'utf8');
-const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+// Plain substring search, not a tag regex: this is our own panel source, and
+// indexOf avoids CodeQL js/bad-tag-filter on an HTML-tag regular expression.
+const scriptStart = html.indexOf('<script>') + '<script>'.length;
+const script = html.slice(scriptStart, html.indexOf('</' + 'script>', scriptStart));
 new vm.Script(script); // Syntax-check the complete panel, not just the function.
 const fn = script.slice(script.indexOf('function cellRows(){'), script.indexOf('function buildGrid('));
 function rows(state) {
