@@ -753,6 +753,12 @@ even that (Spike C).
 - ZComms needs its own Zoom Marketplace app identity, baked in at build time,
   with a broker endpoint so end users never enter app credentials. That is a
   review cycle with lead time — it gates shipping, not building.
+- `third_party/miniaudio/miniaudio.h` (0.11.21) and speexdsp's
+  `filterbank.c` carry **local patches** (2026-12-17): operand widening casts
+  so 32-bit multiplies feeding 64-bit/size_t/double sinks are done wide,
+  closing CodeQL `cpp/integer-multiplication-cast-to-long`. CodeQL default
+  setup scans vendored code. Re-apply (or re-check the alerts) when bumping
+  either library.
 
 ## Style
 
